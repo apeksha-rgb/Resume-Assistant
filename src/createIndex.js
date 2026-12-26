@@ -7,7 +7,7 @@ const pc = new Pinecone({
 }); // reads PINECONE_API_KEY
 
 await pc.createIndex({
-  name: 'portfolio-rag',
+  name: process.env.PINECONE_INDEX,
   dimension:1024,
   metric:"cosine",
   spec:{
