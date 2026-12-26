@@ -14,7 +14,7 @@ const pc = new Pinecone({
 
 export const pineconeIndex= pc.Index(process.env.PINECONE_INDEX); // reads PINECONE_INDEX
 
-export const namespace = "novabyte-policy"
+export const namespace = "rag-resume"
 
 export const getVectorStore =async () =>{
     return await PineconeStore.fromExistingIndex(embeddings, 
