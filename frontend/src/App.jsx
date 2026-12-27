@@ -134,7 +134,7 @@ function App() {
         
         disabled={loading || isLimitReached}
         
-        className="hover:bg-blue-700 text-white font-medium text-sm  px-4 py-2 rounded-lg bg-blue-600  "
+        className="hover:bg-blue-700 text-white font-medium text-sm  px-4 py-2 rounded-lg bg-blue-600 disabled:bg-slate-400 disabled:text-slate-800   "
         >
          {isLimitReached ? "Limit Reached" : loading ? "Thinking... " : "Send"}
         </button>
