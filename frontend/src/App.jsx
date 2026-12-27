@@ -19,15 +19,22 @@ function App() {
   const [messages,setMessages] = useState(INITIAL_MESSAGES)
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
+  const MAX_QUESTIONS = 5;
+  const [questionCount, setQuestionCount] = useState(0)
+  const isLimitReached = questionCount >=MAX_QUESTIONS
+
+
+  
 
   const handleSubmit =async (e) => {
     e.preventDefault()
     const question= input.trim()
-    if(!question || loading) return
+    if(!question.trim() || loading || isLimitReached) return
 
     setMessages( (prev) => [...prev, {role:"user",text:question}])
     setInput("")
     setLoading(true)
+    
   
   
   try{
@@ -48,6 +55,7 @@ function App() {
       {role:"bot",
         text:data.answer || "koi jabab ni mila" }
     ])
+    setQuestionCount((prev)=> prev+1)
   }catch{
     setMessages( (prev) => [
       ...prev,
@@ -70,7 +78,7 @@ function App() {
         Chat With My Resume Assistant
       </h1>
 
-      <div className="mb-3 flex h-[420px] flex-col gap3 overflow-y-auto rounded-xl border border-slate-200 bg-white p-4">
+      <div className="mb-3 flex h-[420px] flex-col gap-3 overflow-y-auto rounded-xl border border-slate-200 bg-white p-4">
         {messages.map((msg,i)=>
         msg.role === "user"?(
         <div key={i} className = "flex w-full justify-end">
