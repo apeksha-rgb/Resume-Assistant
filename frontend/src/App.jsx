@@ -126,13 +126,18 @@ function App() {
         <input 
           value={input} 
           onChange={(e) => setInput(e.target.value)} 
-          placeholder="Ask your question ..." 
+          disabled={loading || isLimitReached}
+          placeholder={isLimitReached ? "You have exceeded the 5-question demo Limit." : "Ask your question ..."}
           className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"
         />
         <button type= "submit" 
-        disabled={loading}
         
-        className="hover:bg-blue-700 text-white font-medium text-sm  px-4 py-2 rounded-lg bg-blue-600  ">Send</button>
+        disabled={loading || isLimitReached}
+        
+        className="hover:bg-blue-700 text-white font-medium text-sm  px-4 py-2 rounded-lg bg-blue-600  "
+        >
+         {isLimitReached ? "Limit Reached" : loading ? "Thinking... " : "Send"}
+        </button>
       </form>
       </div>
     </>
