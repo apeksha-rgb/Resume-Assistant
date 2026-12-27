@@ -89,7 +89,17 @@ function App() {
           </div>) : ( <div key={i} className="flex w-full items-start justify-start gap-2">
             <div className="max-w-[75%] m-4 rounded-2xl rounded-bl-sm
            bg-slate-100 px-3.5 py-2.5 text-sm whitespace-pre-wrap text-slate-900">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}
+            components={{
+              a: ({node, ...props}) => (
+                <a {...props}
+                target = "_blank"
+                rel= "noopener noreferrer"
+                className='font-medium text-blue-600 underline hover:text-blue-500'
+                />
+              ),
+            }}
+            >
            {msg.text.replace(/<br\s*\/?>/gi, "\n")}
            </ReactMarkdown>
            </div>
