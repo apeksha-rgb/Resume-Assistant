@@ -1,3 +1,4 @@
+import { RerankResultToJSON } from "@pinecone-database/pinecone/dist/pinecone-generated-ts-fetch/inference/index.js";
 import llm from "../../src/llm.js";
 import { getVectorStore } from "../../src/pinecone.js";
 
@@ -21,8 +22,9 @@ export const handler = async (event) => {
       vectorStore = await getVectorStore();
     }
 
-    const result = await vectorStore.similaritySearch(question, 3);
+    const result = await vectorStore.similaritySearch(question, 6);
     const context = result.map((doc) => doc.pageContent).join("\n");
+    
 
     const prompt = `You are a helpful, friendly AI assistant representing Apeksha Shakya on her portfolio website.
 Answer the visitor's question using ONLY the resume context provided below.

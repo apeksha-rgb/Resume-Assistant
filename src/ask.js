@@ -7,7 +7,7 @@ let question =  "What can I ask you?"
 
 let vectorStore = await getVectorStore()
 
-const result = await vectorStore.similaritySearch(question,3)
+const result = await vectorStore.similaritySearch(question,6)
 const context = result.map((docs)=>docs.pageContent).join("\n")
 
 const prompt = `You are a helpful, friendly AI assistant representing Apeksha Shakya on her portfolio website.
