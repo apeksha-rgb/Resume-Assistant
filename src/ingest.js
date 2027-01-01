@@ -8,11 +8,25 @@ const loader =  new PDFLoader("data/RAG-Resume.pdf")
 const docs = await loader.load()
 console.log(docs)
 
+//Clean stale vectors in this namespace before re-ingesting
+try {
+  await pineconeIndex.namespace(namespace).deleteAll();
+  console.log(`Cleared namespace "${namespace}"`);
+} catch (err) {
+  if (err.name === "PineconeNotFoundError" || err.status === 404) {
+    console.log(`Namespace "${namespace}" not found yet, skipping delete.`);
+  } else {
+    throw err;
+  }
+}
+
+
+
 //chunks them
 
 const splitter = new RecursiveCharacterTextSplitter({
-    chunkSize: 500,
-    chunkOverlap: 100,
+    chunkSize: 700,
+    chunkOverlap: 80,
 
 })
 
@@ -25,4 +39,4 @@ await PineconeStore.fromDocuments( chunks,embeddings, {
     pineconeIndex, namespace
 })
 
-console.log("chunks stored in vector db")
+console.log(`Re-ingested ${chunks.length} chunks into namespace ${namespace}`)
